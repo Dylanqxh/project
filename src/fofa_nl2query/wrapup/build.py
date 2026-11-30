@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 QUESTIONS_PATH = ROOT / "exam" / "questions.json"
 ANSWERS_PATH = ROOT / "答案.json"
 PACKAGE_ID = "pkg-08e82c8d"
+CONTESTANT_NAME = "何明鑫"
 
 
 def load_questions(path: Path | None = None) -> list[dict[str, str]]:
@@ -43,7 +44,7 @@ def build_document(questions: list[dict[str, str]] | None = None) -> dict:
     extra = sorted(set(catalog) - seen)
     if extra:
         raise ValueError(f"catalog contains unknown ids: {extra}")
-    return {"选手名称": "", "参赛包编号": PACKAGE_ID, "答案": rows}
+    return {"选手名称": CONTESTANT_NAME, "参赛包编号": PACKAGE_ID, "答案": rows}
 
 
 def write_answers(path: Path | None = None) -> Path:

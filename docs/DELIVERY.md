@@ -8,7 +8,7 @@
 - `src/fofa_nl2query/core`：73 道直接映射题。
 - `src/fofa_nl2query/boundary`：27 道边界题，包括不能转换、M015、M093、形态、翻译纠错和 M096–M100。
 - `src/fofa_nl2query/wrapup`：按 `exam/questions.json` 的题号顺序生成答卷。
-- `答案.json`：UTF-8 JSON 对象，参赛包编号 `pkg-08e82c8d`，100 个题号与题目文件一致，`选手名称` 为空字符串。
+- `答案.json`：UTF-8 JSON 对象，参赛包编号 `pkg-08e82c8d`，100 个题号与题目文件一致，`选手名称` 为 `何明鑫`。
 - `exam/`：题目、已确认的需求分析和 octodex 图标副本。没有改写仓库以外的参赛原文，也没有覆盖成另一份 README。
 - `docs/DECISIONS.md`：字段、外部证据和纠错题的取值依据。
 
@@ -41,7 +41,7 @@ $ PYTHONPATH=src python3 -m fofa_nl2query.wrapup.build
 /workspace/答案.json
 ```
 
-答卷核对：14031 字节，无 BOM，100 条答案，`选手名称` 为 `''`。
+答卷核对：无 BOM，100 条答案，`选手名称` 为 `何明鑫`。参赛包编号仍是 `pkg-08e82c8d`，查询语句没有因填写姓名而改动。
 
 18 个测试分布为：foundation 8、core 3、boundary 3、wrap-up 2。foundation 先于 core，core 先于 boundary，boundary 先于 wrap-up。
 
@@ -58,6 +58,6 @@ $ PYTHONPATH=src python3 -m fofa_nl2query.wrapup.build
 - M098 现场 TLS 超时，标题和域名特征来自 2026-08-20 的公开记录。仿冒站若已经换域名但保留页面，这条查询不会跟上。
 - M099 把应用规则和 `Apache/2.4.49` 的多种出现位置做了并集。只标了产品、版本字符串却不是 `2.4.49` 的资产不会进入结果。
 
-## 待确认
+## 选手名称
 
-`选手名称` 仍然是空字符串。需求分析里的示例格式是“组织-姓名”，但没有收到真实名称，因此没有填写。提交前需要把 `答案.json` 里的 `选手名称` 改成指定字符串，并保持参赛包编号不变。
+`选手名称` 已按用户提供的字符串写成 `何明鑫`。重建答卷时 `wrapup.build.CONTESTANT_NAME` 会写入同一个值。

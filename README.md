@@ -13,7 +13,7 @@
 | `src/fofa_nl2query/boundary` | 不能转换、矛盾条件、形态、翻译纠错、外部取证 |
 | `src/fofa_nl2query/wrapup` | 组装并校验答卷 |
 | `exam/` | 题目与已确认的需求分析，不覆盖本 README |
-| `答案.json` | 提交用答卷。`选手名称` 仍为空 |
+| `答案.json` | 提交用答卷。`选手名称` 为 `何明鑫` |
 | `docs/DECISIONS.md` | 关键判断与出处 |
 | `docs/DELIVERY.md` | 交付报告 |
 
